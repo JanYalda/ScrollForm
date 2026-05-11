@@ -1,0 +1,73 @@
+input, select, textarea, button:not([type="button"]) {
+    opacity: 0;
+    /* Ensure it starts hidden */
+    animation: fadeInUp 0.8s ease-in forwards;
+}
+
+label {
+    opacity: 0;
+    /* Ensure it starts hidden */
+    animation: fadeInUp 0.8s ease forwards;
+}
+
+#form-container {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    height: 100%;
+
+    & >* {
+        width: 100%;
+    }
+}
+
+#form-navigation {
+    display: flex;
+    justify-content: end;
+    width: 100%;
+    padding: 6px 0px;
+    gap: 2px;
+}
+
+@keyframes fadeInUp {
+    0% {
+        opacity: 0;
+        transform: translateY(5px);
+        /* Start 20px lower */
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+        /* End at original position */
+    }
+}
+
+@keyframes fadeInDown {
+    0% {
+        opacity: 0;
+        transform: translateY(-5px);
+        /* Start 20px lower */
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+        /* End at original position */
+    }
+}
+
+@keyframes fadeInLeft {
+    0% {
+        opacity: 0;
+        transform: translateX(-2px);
+        /* Start 20px lower */
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+        /* End at original position */
+    }
+}

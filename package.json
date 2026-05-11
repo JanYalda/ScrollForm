@@ -1,0 +1,56 @@
+{
+  "name": "scrollform",
+  "version": "0.0.1",
+  "description": "Scroll Form library with animated multi-steps, inputs, validation and submission.",
+  "type": "module",
+  "main": "dist/index.cjs.js",
+  "module": "dist/index.es.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "/dist"
+  ],
+  "scripts": {
+    "build": "tsc && vite build",
+    "format": "prettier --write --parser typescript '**/*.{ts,tsx}'",
+    "lint": "eslint . --ext .ts,.tsx --ignore-path .gitignore --fix",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "storybook": "storybook dev"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JanYalda/ScrollForm.git"
+  },
+  "keywords": [
+    "react",
+    "scroll-form",
+    "multi-step",
+    "animated",
+    "react-form"
+  ],
+  "author": "John Yalda",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/JanYalda/ScrollForm/issues"
+  },
+  "homepage": "https://github.com/JanYalda/ScrollForm#readme",
+  "devDependencies": {
+    "@storybook/react-vite": "^10.3.5",
+    "@types/react": "^19.2.7",
+    "@typescript-eslint/eslint-plugin": "^8.50.0",
+    "@typescript-eslint/parser": "^8.50.0",
+    "eslint": "^9.39.2",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-prettier": "^5.5.4",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^7.0.1",
+    "eslint-plugin-storybook": "^10.1.10",
+    "prettier": "^3.7.4",
+    "sass": "^1.99.0",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.0",
+    "vite-plugin-dts": "^4.5.4"
+  },
+  "peerDependencies": {
+    "react": "^19.2.3"
+  }
+}
