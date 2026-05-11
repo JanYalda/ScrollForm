@@ -28,7 +28,7 @@ npm install
 
 ## Installation
 
-[![rc-field-form](https://nodei.co/npm/rc-field-form.png)](https://npmjs.org/package/rc-field-form)
+[![scrollform](https://nodei.co/npm/scrollform.png)](https://npmjs.org/package/scrollform)
 
 ---
 
@@ -43,7 +43,7 @@ import {
   bootstrapAdapter,
 } from "scrollform";
 
-export function Wizard() {
+export function ContactPage() {
   return (
     <ScrollForm
       adapter={bootstrapAdapter}
