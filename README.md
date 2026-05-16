@@ -10,7 +10,7 @@ Accessible, multi-step React forms with a **style adapter** pattern: one form AP
 ## Development
 
 ```bash
-npm install
+npm install scrollform
 ```
 
 ---
@@ -35,6 +35,7 @@ npm install
 ## Usage
 
 ```tsx
+import "scrollform/scrollform.css";
 import {
   ScrollForm,
   Step,
@@ -73,7 +74,10 @@ export function ContactPage() {
       </Step>
     </ScrollForm>
   );
+}
 ```
+
+**Styles:** Import `scrollform/scrollform.css` once in your application (e.g. your framework root, layout, or page that renders `<ScrollForm>`). This stylesheet is **required** for correct layout—step transitions, default visibility for fields and navigation, and related styling come from it.
 
 ---
 
