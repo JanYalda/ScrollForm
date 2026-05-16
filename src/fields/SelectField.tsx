@@ -38,7 +38,7 @@ export const SelectField: React.FC<SelectFieldProps> = ({
     ...rules,
   ];
 
-  const { value, fieldState, errors, handleChange, handleBlur, handleFocus } =
+  const { value, fieldState, errors, handleChange, handleBlur, handleFocus, handleSubmitValue } =
     useField({ name, initialValue, rules: allRules, disabled, required: !!required });
 
   const selectStyles = resolveStyle(adapter.select?.(fieldState));
@@ -59,6 +59,12 @@ export const SelectField: React.FC<SelectFieldProps> = ({
         onChange={(e) => handleChange(e.target.value)}
         onBlur={handleBlur}
         onFocus={handleFocus}
+        onKeyDown={(e) => {
+          if (e.ctrlKey && e.key === 'Enter') {
+            e.preventDefault()
+            handleSubmitValue()
+          }
+        }}
         disabled={disabled}
         aria-required={fieldState.required}
         aria-invalid={fieldState.invalid}

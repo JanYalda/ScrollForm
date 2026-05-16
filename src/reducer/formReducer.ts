@@ -8,6 +8,7 @@ export interface FormState {
   errors: FormErrors;
   touched: FormTouched;
   isSubmitting: boolean;
+  autoFocus: boolean;
 }
 
 export const createInitialState = (): FormState => ({
@@ -16,6 +17,7 @@ export const createInitialState = (): FormState => ({
   errors: {},
   touched: {},
   isSubmitting: false,
+  autoFocus: true,
 });
 
 // ─── Actions ─────────────────────────────────────────────────────────────────
@@ -28,6 +30,7 @@ export type FormAction =
   | { type: 'SET_ERRORS'; name: string; errors: string[] }
   | { type: 'SET_SUBMITTING'; value: boolean }
   | { type: 'RESET_FORM' }
+  | { type: 'SET_AUTO_FOCUS'; value: boolean }
   | { type: 'SET_ALL_TOUCHED' };
 
 // ─── Reducer ─────────────────────────────────────────────────────────────────
@@ -73,6 +76,9 @@ export function formReducer(state: FormState, action: FormAction): FormState {
 
     case 'SET_SUBMITTING':
       return { ...state, isSubmitting: action.value };
+
+    case 'SET_AUTO_FOCUS':
+      return { ...state, autoFocus: action.value };
 
     case 'RESET_FORM':
       return {

@@ -1,5 +1,9 @@
-import { useCallback, useMemo, useReducer, useRef } from "react";
-import { createInitialState, formReducer } from "../reducer/formReducer";
+import { useCallback, useEffect, useMemo, useReducer, useRef } from "react";
+import {
+  createInitialState,
+  formReducer,
+  FormState,
+} from "../reducer/formReducer";
 import { FieldState, FieldValue, FormValues, ValidationRule } from "../types";
 import { runValidators } from "../utils/validation";
 
@@ -14,14 +18,26 @@ interface ScrollFormProps {
   onSubmit?: (values: FormValues) => void | Promise<void>;
   /** Called on every submit attempt when there are validation errors */
   onError?: (errors: Record<string, string[]>) => void;
+  autoFocus: boolean;
 }
 
-export const useScrollForm = ({ onSubmit, onError }: ScrollFormProps) => {
+export const useScrollForm = ({
+  onSubmit,
+  onError,
+  autoFocus,
+}: ScrollFormProps) => {
   const [state, dispatch] = useReducer(
     formReducer,
-    undefined,
-    createInitialState,
+    autoFocus,
+    (initialAutoFocus): FormState => ({
+      ...createInitialState(),
+      autoFocus: initialAutoFocus,
+    }),
   );
+
+  useEffect(() => {
+    dispatch({ type: "SET_AUTO_FOCUS", value: autoFocus });
+  }, [autoFocus]);
 
   // Field metadata (validators) stored in a ref so registration doesn't
   // cause re-renders

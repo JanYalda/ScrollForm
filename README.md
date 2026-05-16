@@ -83,18 +83,20 @@ export function ContactPage() {
 
 Root `<ScrollForm>` that provides form state and (internally) stepper context for child components.
 
-| Prop       | Type                                            | Description                                                             |
-| ---------- | ----------------------------------------------- | ----------------------------------------------------------------------- |
-| `adapter`  | `StyleAdapter`                                  | **Required.** Styling system mapping (see below).                       |
-| `onSubmit` | `(values: FormValues) => void \| Promise<void>` | **Required.** Called with values on submit.                             |
-| `onError`  | `(errors: Record<string, string[]>) => void`    | Called when a submit attempt fails validation (e.g. multi-step next).   |
-| `children` | `ReactNode`                                     | Fields, steps, buttons.                                                 |
-| …          | `FormHTMLAttributes<HTMLFormElement>`           | Standard `<form>` props (except `onSubmit` / `onError` conflict names). |
+| Prop         | Type                                            | Description                                                             |
+| ------------ | ----------------------------------------------- | ----------------------------------------------------------------------- |
+| `adapter`    | `StyleAdapter`                                  | **Required.** Styling system mapping (see below).                       |
+| `onSubmit`   | `(values: FormValues) => void \| Promise<void>` | **Required.** Called with values on submit.                             |
+| `onError`    | `(errors: Record<string, string[]>) => void`    | Called when a submit attempt fails validation (e.g. multi-step next).   |
+| `autoFocus`  | `boolean`                                       | Optional. Defaults to **`true`**. When `true`, focuses the first focusable control when a step becomes active. Use **`false`** to disable. |
+| `children`   | `ReactNode`                                     | Fields, steps, buttons.                                                 |
+| …            | `FormHTMLAttributes<HTMLFormElement>`           | Standard `<form>` props (except `onSubmit` / `onError` conflict names). |
 
 Behavior notes:
 
 - Validation runs on **blur** (touch) and on **change** after a field has been touched.
 - Global **`isValid`** is derived from all field errors being empty.
+- With **`autoFocus`** enabled, step changes move focus to the first enabled `input`, `textarea`, `select`, or `button` inside the visible step.
 
 ---
 

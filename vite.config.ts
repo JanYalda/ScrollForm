@@ -11,7 +11,14 @@ export default defineConfig({
       formats: ["cjs", "es"], // Specifies the output formats (CommonJS and ES modules).
     },
     rollupOptions: {
-      external: [...Object.keys(peerDependencies)], // Defines external dependencies for Rollup bundling.
+      // `react` alone does not externalize `react/jsx-runtime`; without these,
+      // Rollup inlines jsx-runtime from this package's node_modules and the host
+      // app loads two JSX runtimes → crashes like "recentlyCreatedOwnerStacks".
+      external: [
+        ...Object.keys(peerDependencies),
+        "react/jsx-runtime",
+        "react/jsx-dev-runtime",
+      ],
     },
     sourcemap: true, // Generates source maps for debugging.
     emptyOutDir: true, // Clears the output directory before building.

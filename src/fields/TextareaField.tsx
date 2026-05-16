@@ -35,7 +35,7 @@ export const TextareaField: React.FC<TextareaFieldProps> = ({
     ...rules,
   ];
 
-  const { value, fieldState, errors, handleChange, handleBlur, handleFocus } =
+  const { value, fieldState, errors, handleChange, handleBlur, handleFocus, handleSubmitValue } =
     useField({ name, initialValue, rules: allRules, disabled, required: !!required });
 
   // Fall back to `input` adapter key if `textarea` not defined
@@ -60,6 +60,12 @@ export const TextareaField: React.FC<TextareaFieldProps> = ({
         onChange={(e) => handleChange(e.target.value)}
         onBlur={handleBlur}
         onFocus={handleFocus}
+        onKeyDown={(e) => {
+          if (e.ctrlKey && e.key === 'Enter') {
+            e.preventDefault()
+            handleSubmitValue()
+          }
+        }}
         disabled={disabled}
         aria-required={fieldState.required}
         aria-invalid={fieldState.invalid}

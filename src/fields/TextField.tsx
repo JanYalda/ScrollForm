@@ -15,17 +15,17 @@ export interface TextFieldProps
   hint?: string;
   rules?: ValidationRule[];
   type?:
-    | 'text'
-    | 'email'
-    | 'password'
-    | 'number'
-    | 'tel'
-    | 'url'
-    | 'search'
-    | 'date'
-    | 'time'
-    | 'datetime-local'
-    | 'hidden';
+  | 'text'
+  | 'email'
+  | 'password'
+  | 'number'
+  | 'tel'
+  | 'url'
+  | 'search'
+  | 'date'
+  | 'time'
+  | 'datetime-local'
+  | 'hidden';
   initialValue?: string;
 }
 
@@ -48,7 +48,7 @@ export const TextField: React.FC<TextFieldProps> = ({
     ...rules,
   ];
 
-  const { value, fieldState, errors, handleChange, handleBlur, handleFocus } =
+  const { value, fieldState, errors, handleChange, handleBlur, handleFocus, handleSubmitValue } =
     useField({ name, initialValue, rules: allRules, disabled, required: !!required });
 
   const inputStyles = resolveStyle(adapter.input?.(fieldState));
@@ -70,6 +70,12 @@ export const TextField: React.FC<TextFieldProps> = ({
         onChange={(e) => handleChange(e.target.value)}
         onBlur={handleBlur}
         onFocus={handleFocus}
+        onKeyDown={(e) => {
+          if (e.ctrlKey && e.key === 'Enter') {
+            e.preventDefault()
+            handleSubmitValue()
+          }
+        }}
         disabled={disabled}
         aria-required={fieldState.required}
         aria-invalid={fieldState.invalid}

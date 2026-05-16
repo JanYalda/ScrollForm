@@ -1,3 +1,4 @@
+import "./styles/index.scss"
 export type {
   StyleAdapter,
   FieldState,

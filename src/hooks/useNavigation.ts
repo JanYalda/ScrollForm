@@ -39,8 +39,6 @@ export const useNavigation = () => {
     });
   };
   const nextEventHandler = async () => {
-    console.warn("?");
-
     const canAdvance = await handleSubmitStep(state.currentStep);
     if (!canAdvance) return;
     dispatch({

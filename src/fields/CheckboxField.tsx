@@ -36,7 +36,7 @@ export const CheckboxField: React.FC<CheckboxFieldProps> = ({
     ...rules,
   ];
 
-  const { value, fieldState, errors, handleChange, handleBlur, handleFocus } =
+  const { value, fieldState, errors, handleChange, handleBlur, handleFocus, handleSubmitValue } =
     useField({
       name,
       initialValue,
@@ -67,6 +67,12 @@ export const CheckboxField: React.FC<CheckboxFieldProps> = ({
           onChange={(e) => handleChange(e.target.checked)}
           onBlur={handleBlur}
           onFocus={handleFocus}
+          onKeyDown={(e) => {
+            if (e.ctrlKey && e.key === 'Enter') {
+              e.preventDefault()
+              handleSubmitValue()
+            }
+          }}
           disabled={disabled}
           aria-required={fieldState.required}
           aria-invalid={fieldState.invalid}

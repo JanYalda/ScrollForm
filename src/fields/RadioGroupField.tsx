@@ -36,7 +36,7 @@ export const RadioGroupField: React.FC<RadioGroupFieldProps> = ({
     ...rules,
   ];
 
-  const { value, fieldState, errors, handleChange, handleBlur, handleFocus } =
+  const { value, fieldState, errors, handleChange, handleBlur, handleFocus, handleSubmitValue } =
     useField({ name, initialValue, rules: allRules, disabled, required: !!required });
 
   const checkGroupStyles = resolveStyle(adapter.checkGroup?.(fieldState));
@@ -73,6 +73,12 @@ export const RadioGroupField: React.FC<RadioGroupFieldProps> = ({
                 onChange={(e) => handleChange(e.target.value)}
                 onBlur={handleBlur}
                 onFocus={handleFocus}
+                onKeyDown={(e) => {
+                  if (e.ctrlKey && e.key === 'Enter') {
+                    e.preventDefault()
+                    handleSubmitValue()
+                  }
+                }}
                 aria-invalid={fieldState.invalid}
                 {...checkInputStyles}
               />

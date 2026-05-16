@@ -91,27 +91,27 @@ export const bootstrapAdapter: StyleAdapter = {
 
   // ── Submit Button ─────────────────────────────────────────────────────────
   button: (state: ButtonState) => {
-    const base = "btn btn-primary";
+    const base = "btn btn-primary d-block w-100";
     const loading = state.submitting ? "disabled" : "";
     return [base, loading].filter(Boolean).join(" ");
   },
 
   previouseButton: (state: ButtonState) => {
-    const base = "btn btn-dark col-auto px-2 rounded-start rounded-end-0";
+    const base = "btn btn-dark col-auto d-flex align-items-center justify-content-center px-2 rounded-start rounded-end-0";
     const loading = state.submitting ? "disabled" : "";
     return [base, loading].filter(Boolean).join(" ");
   },
 
   nextButton: (state: ButtonState) => {
     const base =
-      "btn btn-dark col-10 col-md-auto px-2 rounded-end rounded-start-0 d-none d-md-block";
+      "btn btn-dark col-10 col-md-auto px-2 rounded-end rounded-start-0 d-none d-md-flex align-items-center justify-content-center";
     const loading = state.submitting ? "disabled" : "";
     return [base, loading].filter(Boolean).join(" ");
   },
 
   nextTextButton: (state: ButtonState) => {
     const base =
-      "btn btn-dark col-10 col-md-auto px-2 rounded-end rounded-start-0 d-block d-md-none";
+      "btn btn-dark col-11 col-md-auto px-2 rounded-end rounded-start-0 d-block d-md-none";
     const loading = state.submitting ? "disabled" : "";
     return [base, loading].filter(Boolean).join(" ");
   },
@@ -136,7 +136,7 @@ export const bootstrapAdapter: StyleAdapter = {
 export const bootstrapOutlineAdapter: StyleAdapter = {
   ...bootstrapAdapter,
   button: (state: ButtonState) =>
-    ["btn btn-outline-primary", state.submitting ? "disabled" : ""]
+    ["btn btn-outline-primary d-block w-100", state.submitting ? "disabled" : ""]
       .filter(Boolean)
       .join(" "),
 };

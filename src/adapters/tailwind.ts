@@ -29,9 +29,9 @@ export const tailwindAdapter: StyleAdapter = {
   error: () => "mt-1 text-xs text-red-600 dark:text-red-400",
   requiredIndicator: () => "text-red-500 dark:text-red-400 ml-0.5",
   button: ({ submitting, disabled }) =>
-    `px-4 py-2 rounded-md bg-blue-600 dark:bg-blue-500 text-white font-medium text-sm
-     hover:bg-blue-700 dark:hover:bg-blue-600 focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400 transition-colors
-     ${submitting || disabled ? "opacity-25 cursor-not-allowed" : ""}`,
+    `w-full px-4 py-2 rounded-md bg-blue-500 dark:bg-blue-500 text-white font-medium text-sm
+     hover:bg-blue-200 dark:hover:bg-blue-200 focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400 transition-colors
+     ${submitting || disabled ? "opacity-50 cursor-not-allowed" : ""}`,
   checkGroup: () => "flex items-center gap-2",
   checkInput: () =>
     "h-4 w-4 rounded border-gray-300 dark:border-gray-600 text-blue-600 dark:text-blue-500",
@@ -39,29 +39,29 @@ export const tailwindAdapter: StyleAdapter = {
 
   previouseButton: ({ submitting, disabled }: ButtonState) =>
     [
-      "px-2 py-1.5 rounded-l-md bg-neutral-950 dark:bg-gray-700 text-gray-900 dark:text-gray-100 font-medium text-sm",
-      "hover:bg-neutral-700 dark:hover:bg-gray-600 focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400 transition-colors",
-      submitting || disabled ? "opacity-25 cursor-not-allowed" : "",
+      "px-2 py-1.5 rounded-l-md bg-black dark:bg-gray-700 text-white dark:text-gray-100 font-medium text-sm",
+      "hover:bg-gray-200 dark:hover:bg-gray-600 focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400 transition-colors",
+      submitting || disabled ? "opacity-50 cursor-not-allowed" : "",
     ]
       .filter(Boolean)
       .join(" "),
 
   nextButton: ({ submitting, disabled }: ButtonState) =>
     [
-      "px-2 py-1.5 rounded-r-md rounded-l-none bg-neutral-950 dark:bg-gray-700 text-gray-900 dark:text-gray-100 font-medium text-sm",
-      "hover:bg-neutral-700 dark:hover:bg-gray-600 focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400 transition-colors",
+      "px-2 py-1.5 rounded-r-md rounded-l-none bg-black dark:bg-gray-700 text-white dark:text-gray-100 font-medium text-sm",
+      "hover:bg-gray-200 dark:hover:bg-gray-600 focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400 transition-colors",
       "md:w-auto w-11/12 hidden md:block",
-      submitting || disabled ? "opacity-25 cursor-not-allowed" : "",
+      submitting || disabled ? "opacity-50 cursor-not-allowed" : "",
     ]
       .filter(Boolean)
       .join(" "),
 
   nextTextButton: ({ submitting, disabled }: ButtonState) =>
     [
-      "px-2 py-1.5 rounded-r-md rounded-l-none bg-neutral-950 dark:bg-gray-700 text-gray-100 dark:text-gray-100 font-medium text-sm",
-      "hover:bg-neutral-700 dark:hover:bg-gray-600 focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400 transition-colors",
-      "md:w-auto w-11/12 block md:hidden",
-      submitting || disabled ? "opacity-25 cursor-not-allowed" : "",
+      "px-2 py-1.5 rounded-r-md rounded-l-none bg-black dark:bg-gray-700 text-white dark:text-gray-100 font-medium text-sm",
+      "hover:bg-gray-200 dark:hover:bg-gray-600 focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400 transition-colors",
+      "md:w-auto w-full block md:hidden",
+      submitting || disabled ? "opacity-50 cursor-not-allowed" : "",
     ]
       .filter(Boolean)
       .join(" "),

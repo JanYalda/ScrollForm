@@ -1,7 +1,8 @@
-import { useEffect, useState, useCallback } from 'react';
-import { useFormContext } from '../context/FormContext';
-import { useStepFieldIndex } from '../context/StepIndexContext';
-import { FieldValue, FieldState, ValidationRule } from '../types';
+import { useEffect, useState, useCallback } from "react";
+import { useFormContext } from "../context/FormContext";
+import { useStepFieldIndex } from "../context/StepIndexContext";
+import { FieldValue, FieldState, ValidationRule } from "../types";
+import { useNavigation } from "./useNavigation";
 
 export interface UseFieldOptions {
   name: string;
@@ -21,6 +22,7 @@ export interface UseFieldReturn {
   handleBlur: () => void;
   /** Attach to <input onFocus> */
   handleFocus: () => void;
+  handleSubmitValue: () => void;
 }
 
 /**
@@ -43,7 +45,7 @@ export interface UseFieldReturn {
  */
 export function useField({
   name,
-  initialValue = '',
+  initialValue = "",
   rules = [],
   disabled = false,
   required = false,
@@ -59,6 +61,7 @@ export function useField({
 
   const stepIndex = useStepFieldIndex();
   const [focused, setFocused] = useState(false);
+  const { nextEventHandler } = useNavigation();
 
   // Register on mount; update ref when rules / step change
   useEffect(() => {
@@ -71,7 +74,7 @@ export function useField({
     (value: FieldValue) => {
       setFieldValue(name, value);
     },
-    [name, setFieldValue]
+    [name, setFieldValue],
   );
 
   const handleBlur = useCallback(() => {
@@ -82,6 +85,10 @@ export function useField({
   const handleFocus = useCallback(() => {
     setFocused(true);
   }, []);
+
+  const handleSubmitValue = useCallback(() => {
+    nextEventHandler();
+  }, [values]);
 
   const baseState = getFieldState(name);
   const fieldState: FieldState = {
@@ -98,5 +105,6 @@ export function useField({
     handleChange,
     handleBlur,
     handleFocus,
+    handleSubmitValue,
   };
 }

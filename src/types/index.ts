@@ -152,6 +152,7 @@ export interface FormContextValue {
   errors: FormErrors;
   touched: FormTouched;
   isSubmitting: boolean;
+  autoFocus: boolean;
   isDirty: boolean;
   isValid: boolean;
   adapter: StyleAdapter;

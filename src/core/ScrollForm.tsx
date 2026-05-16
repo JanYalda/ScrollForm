@@ -31,6 +31,7 @@ export const ScrollForm: React.FC<ScrollFormProps> = ({
   adapter,
   onSubmit,
   onError,
+  autoFocus = true,
   children,
   ...htmlProps
 }) => {
@@ -46,7 +47,7 @@ export const ScrollForm: React.FC<ScrollFormProps> = ({
     setFieldTouched,
     setFieldErrors,
     getFieldState,
-  } = useScrollForm({ onSubmit: onSubmit, onError: onError });
+  } = useScrollForm({ onSubmit: onSubmit, onError: onError, autoFocus: autoFocus });
 
   // ── Context Value ─────────────────────────────────────────────────────────
   const contextValue = useMemo<FormContextValue>(
@@ -55,6 +56,7 @@ export const ScrollForm: React.FC<ScrollFormProps> = ({
       errors: state.errors,
       touched: state.touched,
       isSubmitting: state.isSubmitting,
+      autoFocus: state.autoFocus,
       isDirty,
       isValid,
       adapter,

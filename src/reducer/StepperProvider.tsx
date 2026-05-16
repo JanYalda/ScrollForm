@@ -37,8 +37,8 @@ export function StepperProvider({ children }: { children: React.ReactNode }) {
     const [state, dispatch] = useReducer(stepsReducer, createInitialStepperState(children));
 
     return (
-        <StepperContext value={state}>
-            <StepperDispatchContext value={dispatch}>
+        <StepperContext.Provider value={state}>
+            <StepperDispatchContext.Provider value={dispatch}>
                 {Children.map(children, (child, index) => {
                     if (!isValidElement(child)) return child;
                     return cloneElement(
@@ -47,7 +47,7 @@ export function StepperProvider({ children }: { children: React.ReactNode }) {
                     );
                 })}
                 <Navigation />
-            </StepperDispatchContext>
-        </StepperContext>
-    )
+            </StepperDispatchContext.Provider>
+        </StepperContext.Provider>
+    );
 }
