@@ -36,7 +36,7 @@
     "react-form"
   ],
   "author": "John Yalda",
-  "license": "ISC",
+  "license": "MIT",
   "bugs": {
     "url": "https://github.com/JanYalda/ScrollForm/issues"
   },
